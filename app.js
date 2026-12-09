@@ -324,31 +324,36 @@ document.getElementById('app').innerHTML = `
   var C = D.conductor;
   if (C && C.name) {
     $('conductor-name').textContent = C.name;
-    $('conductor-name-photo').textContent = C.name;
+    // 사진 위 이름은 한 글자씩 떠오르게 글자마다 나눔 + 아래에 지휘봉이 그은 듯한 금빛 곡선
+    $('conductor-name-photo').innerHTML = C.name.split('').map(function (ch, k) { return '<span style="--k:' + k + '">' + esc(ch) + '</span>'; }).join('');
+    $('conductor-name-photo').insertAdjacentHTML('afterend',
+      '<svg class="swoosh" viewBox="0 0 160 18" aria-hidden="true"><defs><linearGradient id="sw-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9b56e" stop-opacity="0"/><stop offset=".5" stop-color="#f3d9a4"/><stop offset="1" stop-color="#d9b56e"/></linearGradient></defs>' +
+      '<path class="ln" d="M6 13 Q44 3 80 10 T150 6" fill="none" stroke="url(#sw-g)" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path class="tip" d="M150 0.5 l1.4 4.1 4.1 1.4 -4.1 1.4 -1.4 4.1 -1.4 -4.1 -4.1 -1.4 4.1 -1.4Z" fill="#fff4d6"/></svg>');
     if (C.photo) {
-      $('conductor-frame').innerHTML = '<img src="' + esc(C.photo + (C.photo.indexOf('?') < 0 ? (window.BUST || '') : '')) + '" alt="지휘자 ' + esc(C.name) + '">';
+      $('conductor-frame').innerHTML = '<div class="ph"><img src="' + esc(C.photo + (C.photo.indexOf('?') < 0 ? (window.BUST || '') : '')) + '" alt="지휘자 ' + esc(C.name) + '"></div>';
       $('conductor-photo').hidden = false;
       $('conductor-nameplate').hidden = true;
     }
     var now = (C.now || []).filter(Boolean);
-    if (now.length) { $('conductor-now').innerHTML = now.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join(''); $('conductor-now').hidden = false; }
+    if (now.length) { $('conductor-now').innerHTML = now.map(function (x, k) { return '<p style="--k:' + k + '">' + esc(x) + '</p>'; }).join(''); $('conductor-now').hidden = false; }
 
     var prof = (C.profile || []).filter(function (g) { return g && (typeof g === 'string' || (g.items && g.items.length)); })
       .map(function (g) { return typeof g === 'string' ? { items: [g] } : g; });
     // '수상' 묶음은 월계관 배지로 따로 보여 줌 ("…부문 2위" → 배지 안 '2위', 아래 대회 이름)
     var awards = prof.filter(function (g) { return g.head === '수상'; });
     if (awards.length) {
-      $('conductor-awards').innerHTML = awards[0].items.map(function (x) {
+      $('conductor-awards').innerHTML = awards[0].items.map(function (x, k) {
         var m = String(x).match(/^(.*?)\s*(\d+\s*위|대상|최우수상|우수상|금상|은상|동상|특별상)$/);
         var rank = m ? m[2] : '', name = m ? m[1] : x;
-        return '<div class="award">' + laurel(rank) + '<div class="nm">' + esc(name) + '</div></div>';
+        return '<div class="award" style="--k:' + k + '">' + laurel(rank) + '<div class="nm">' + esc(name) + '</div></div>';
       }).join('');
       $('conductor-awards').hidden = false;
     }
     var rest = prof.filter(function (g) { return g.head !== '수상'; });
     if (rest.length) {
-      $('conductor-profile').innerHTML = rest.map(function (g) {
-        return '<div class="pg">' + (g.head ? '<h4>' + esc(g.head) + '</h4>' : '') +
+      $('conductor-profile').innerHTML = rest.map(function (g, k) {
+        return '<div class="pg" style="--k:' + k + '">' + (g.head ? '<h4>' + esc(g.head) + '</h4>' : '') +
           '<ul>' + g.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
       }).join('');
       $('conductor-bio').hidden = false;
@@ -363,12 +368,14 @@ document.getElementById('app').innerHTML = `
       var th = 112 + k * 21, rad = th * Math.PI / 180;
       var x = 40 + Math.cos(rad) * 27, y = 42 + Math.sin(rad) * 27, rot = th + 90 + 28;
       var op = (0.6 + k * 0.06).toFixed(2);
-      leaves += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="6.4" ry="2.7" transform="rotate(' + rot + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" fill="#d9b56e" opacity="' + op + '"/>' +
-        '<ellipse cx="' + (80 - x).toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="6.4" ry="2.7" transform="rotate(' + (-rot) + ' ' + (80 - x).toFixed(1) + ' ' + y.toFixed(1) + ')" fill="#d9b56e" opacity="' + op + '"/>';
+      // 잎마다 <g class="lf"> 로 감싸 아래(줄기)부터 위로 하나씩 돋아나게 (--j 순서)
+      var j = k;   // k=0 이 맨 아래(줄기 쪽)
+      leaves += '<g class="lf" style="--j:' + j + '"><ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="6.4" ry="2.7" transform="rotate(' + rot + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" fill="#d9b56e" opacity="' + op + '"/></g>' +
+        '<g class="lf" style="--j:' + j + '"><ellipse cx="' + (80 - x).toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="6.4" ry="2.7" transform="rotate(' + (-rot) + ' ' + (80 - x).toFixed(1) + ' ' + y.toFixed(1) + ')" fill="#d9b56e" opacity="' + op + '"/></g>';
     }
     return '<svg class="laurel" viewBox="0 0 80 80" aria-hidden="true">' +
-      '<path d="M22 66 Q40 78 58 66" fill="none" stroke="#d9b56e" stroke-width="1.4"/>' + leaves +
-      (rank ? '<text x="40" y="49" text-anchor="middle" font-size="17" font-weight="700" fill="#f6e3b4" font-family="Gowun Batang, serif">' + esc(rank) + '</text>' : '') +
+      '<path class="stem" d="M22 66 Q40 78 58 66" fill="none" stroke="#d9b56e" stroke-width="1.4"/>' + leaves +
+      (rank ? '<text class="rk" x="40" y="49" text-anchor="middle" font-size="17" font-weight="700" fill="#f6e3b4" font-family="Gowun Batang, serif">' + esc(rank) + '</text>' : '') +
       '</svg>';
   }
 
@@ -511,6 +518,16 @@ document.getElementById('app').innerHTML = `
     }, { threshold: 0.08 });
     secs.forEach(function (s) { io.observe(s); });
   } else { secs.forEach(function (s) { s.classList.add('in'); }); }
+
+  // 지휘자 소개 등장 연출 — 부분마다 화면에 보일 때 시작 (사진 막이 열림 → 이름 한 글자씩 → 직함 → 월계관 잎이 하나씩)
+  // 움직임 줄이기 설정이거나 오래된 폰이면 .cd-anim 을 붙이지 않아 처음부터 그대로 보임
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('sec-conductor').classList.add('cd-anim');
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('act'); cio.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    ['conductor-photo', 'conductor-nameplate', 'conductor-now', 'conductor-awards'].forEach(function (id) { cio.observe($(id)); });
+  }
 
   // 표지: 눈처럼 내리는 하얀 음표 (글꼴 대신 직접 그려 어느 휴대폰에서도 깨지지 않게)
   // 종류: 0 4분음표 ♩ · 1 8분음표 ♪ · 2 이어진 8분음표 ♫ · 3 이어진 16분음표 ♬ · 4 2분음표 · 5 눈송이 · 6 눈 결정
