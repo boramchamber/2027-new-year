@@ -34,7 +34,7 @@ window.INVITE = {
   // 묶음(group)별 곡 목록. 곡 순서 = 초대장에 보이는 순서
   // - composer : 작곡가를 모르면 '' (화면에 안 보임)
   // - desc     : 일반 관객용 쉬운 설명 1~2문장. 사실로 확인된 것만 씁니다.
-  // - art      : 곡 그림 이름 (art.js) — autumn·ocean·grandpa·graduation·toreador·waltz·candle·together·tango·bells·letter
+  // - art      : 곡 그림 이름 (art.js) — autumn·ocean·grandpa·graduation·toreador·waltz·candle·together·tango·bells·letter·wind
   program: [
     {
       group: '전체 합주',
@@ -69,7 +69,9 @@ window.INVITE = {
         { title: '사랑의 인사', note: "Salut d'Amour", composer: 'E. Elgar', art: 'letter',
           desc: '〈위풍당당 행진곡〉의 작곡가 엘가가 약혼녀에게 선물로 바친 곡이에요. 짧고 다정한 선율이 마음을 포근하게 감싸 줍니다.' },
         { title: 'Por una Cabeza', note: '영화 〈여인의 향기〉 OST', composer: 'C. Gardel', art: 'tango',
-          desc: "영화 〈여인의 향기〉에서 알 파치노가 탱고를 추는 장면에 흐르는 음악이에요. '말 머리 하나 차이로'라는 뜻의 제목처럼 아슬아슬하고 정열적인 탱고 선율입니다." }
+          desc: "영화 〈여인의 향기〉에서 알 파치노가 탱고를 추는 장면에 흐르는 음악이에요. '말 머리 하나 차이로'라는 뜻의 제목처럼 아슬아슬하고 정열적인 탱고 선율입니다." },
+        { title: '바람이 불어오는 곳', note: '플루트 이중주', composer: '', art: 'wind',
+          desc: '김광석이 부른 노래를 플루트 두 대가 주고받으며 들려드려요. 바람 따라 길을 나서는 듯 맑고 홀가분한 선율입니다.' }
       ]
     }
   ],

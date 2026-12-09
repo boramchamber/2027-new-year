@@ -778,8 +778,40 @@
       '</svg>';
   })();
 
+  // 바람이 불어오는 곳 — 바람 부는 초록 언덕길, 나부끼는 나무와 나뭇잎, 바람결 위로 나란히 놓인 플루트 두 대
+  A.wind = (function () {
+    var leaf = function (x, y, r, c) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="4.2" ry="2" transform="rotate(' + r + ' ' + x + ' ' + y + ')" fill="' + c + '"/>'; };
+    var flute = function (y, r) {
+      var s = '<g transform="rotate(' + r + ' 160 ' + y + ')">' +
+        '<rect x="110" y="' + (y - 2.4) + '" width="100" height="4.8" rx="2.4" fill="url(#wd-silver)"/>' +
+        '<ellipse cx="122" cy="' + y + '" rx="2.6" ry="1.4" fill="#5c6a78"/>';
+      [146, 156, 166, 180, 190, 200].forEach(function (x) { s += '<circle cx="' + x + '" cy="' + y + '" r="1.9" fill="#e9eef3" stroke="#7d8b98" stroke-width=".7"/>'; });
+      return s + '</g>';
+    };
+    return '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs><linearGradient id="wd-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcbe8"/><stop offset=".7" stop-color="#d6eef2"/><stop offset="1" stop-color="#f3f1d8"/></linearGradient>' +
+      '<linearGradient id="wd-silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d3dc"/><stop offset="1" stop-color="#8e9caa"/></linearGradient></defs>' +
+      '<rect width="320" height="150" fill="url(#wd-sky)"/>' +
+      '<g fill="#ffffff" opacity=".9"><ellipse cx="62" cy="26" rx="22" ry="7"/><ellipse cx="76" cy="21" rx="12" ry="7"/><ellipse cx="258" cy="34" rx="18" ry="6"/><ellipse cx="268" cy="30" rx="10" ry="6"/></g>' +
+      '<path d="M0 112 Q70 88 150 104 T320 92 V150 H0Z" fill="#9fcf8a"/>' +
+      '<path d="M0 132 Q90 114 180 126 T320 118 V150 H0Z" fill="#6fae62"/>' +
+      '<path d="M128 150 Q150 128 196 118 Q226 112 246 104" fill="none" stroke="#efe3b8" stroke-width="5" stroke-linecap="round"/>' +
+      // 바람에 기운 나무
+      '<path d="M252 104 Q250 84 258 66" stroke="#6b4a32" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="266" cy="58" rx="20" ry="15" fill="#4f9a58"/><ellipse cx="282" cy="64" rx="13" ry="10" fill="#5fae66"/><ellipse cx="252" cy="62" rx="10" ry="8" fill="#468c50"/>' +
+      // 바람결
+      '<g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".85">' +
+      '<path d="M20 64 Q70 54 110 62 Q140 68 150 58 Q156 50 146 48 Q138 48 140 56"/>' +
+      '<path d="M40 86 Q100 78 150 84 Q190 88 214 80"/>' +
+      '<path d="M200 44 Q230 38 250 42" opacity=".7"/></g>' +
+      flute(60, -6) + flute(76, -3) +
+      leaf(170, 42, 30, '#5fae66') + leaf(208, 60, -20, '#8cc46e') + leaf(232, 82, 50, '#4f9a58') + leaf(118, 92, -35, '#8cc46e') + leaf(296, 82, 10, '#5fae66') +
+      '<g fill="#3f6f86" font-family="serif"><text x="216" y="30" font-size="16" opacity=".7">♪</text><text x="96" y="40" font-size="13" opacity=".55">♫</text></g>' +
+      '</svg>';
+  })();
+
   // 곡 목록의 작은 정사각형 그림에서 보여 줄 가로 시작 위치 (그림 폭 320 중 150 만큼 보임)
-  A.thumbX = { autumn: 20, ocean: 66, grandpa: 40, graduation: 85, toreador: 140, waltz: 100, candle: 85, together: 85, tango: 92, bells: 85, letter: 70 };
+  A.thumbX = { autumn: 20, ocean: 66, grandpa: 40, graduation: 85, toreador: 140, waltz: 100, candle: 85, together: 85, tango: 92, bells: 85, letter: 70, wind: 85 };
 
   window.ART = A;
 })();
