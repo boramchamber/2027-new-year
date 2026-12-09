@@ -332,6 +332,18 @@ document.getElementById('app').innerHTML = `
       '<path class="tip" d="M150 0.5 l1.4 4.1 4.1 1.4 -4.1 1.4 -1.4 4.1 -1.4 -4.1 -4.1 -1.4 4.1 -1.4Z" fill="#fff4d6"/></svg>');
     if (C.photo) {
       $('conductor-frame').innerHTML = '<div class="ph"><img src="' + esc(C.photo + (C.photo.indexOf('?') < 0 ? (window.BUST || '') : '')) + '" alt="지휘자 ' + esc(C.name) + '"></div>';
+      // 사진이 대각선으로 펼쳐질 때 경계를 따라 반짝이는 금빛 별가루 — 경계가 그 자리를 지나는 순간에 맞춰 반짝
+      // (펼침: 1.7s, cubic-bezier(.6,0,.25,1), .4s 뒤 시작 — style.css ph-wipe 와 같은 값)
+      var bz = function (a, b, u) { return 3 * (1 - u) * (1 - u) * u * a + 3 * (1 - u) * u * u * b + u * u * u; };
+      var passAt = function (f) {   // 대각선 위치 f(0 왼쪽 위 ~ 1 오른쪽 아래)를 경계가 지나는 시각(초)
+        var e = (f + .5) / 2, lo = 0, hi = 1;
+        for (var n = 0; n < 24; n++) { var mid = (lo + hi) / 2; if (bz(0, 1, mid) < e) lo = mid; else hi = mid; }
+        return .4 + 1.7 * bz(.6, .25, lo);
+      };
+      var star = '<svg viewBox="0 0 20 20"><path d="M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4Z" fill="#fff4d6"/></svg>';
+      $('conductor-frame').insertAdjacentHTML('beforeend', [[14, 8], [6, 26], [34, 14], [22, 40], [52, 30], [40, 58], [70, 44], [60, 74], [88, 62], [78, 90], [94, 84]].map(function (p, k) {
+        return '<i class="spk" style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + passAt((p[0] + p[1]) / 200).toFixed(2) + 's' + (k % 3 ? ';width:10px;height:10px;margin:-5px 0 0 -5px' : '') + '">' + star + '</i>';
+      }).join(''));
       $('conductor-photo').hidden = false;
       $('conductor-nameplate').hidden = true;
     }
