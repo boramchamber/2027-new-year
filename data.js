@@ -126,7 +126,7 @@ window.INVITE = {
     ]
   },
 
-  // 전체 단원 명단 — 프로그램 다음 와인색 막 위에 파트별로 나옵니다.
+  // 단원 소개 — 프로그램 책자 맨 끝. 지휘·단장·총무는 늘 보이고, 파트별 명단은 [단원 모두 보기]로 펼침.
   // - 파트 순서 = 화면 순서. 파트를 더하거나 빼도 됩니다(아래 파트는 미리 만들어 둔 틀).
   // - names 가 비어 있는 파트는 화면에 안 보이고, 모든 파트가 비면 이 칸 전체가 안 보입니다.
   // - 이름만: names: ['김보람', '이챔버']   직책을 붙이려면: { name: '김보람', note: '악장' }
@@ -134,15 +134,20 @@ window.INVITE = {
   members: {
     title: '함께하는 단원',
     sub: '',             // 제목 아래 작은 글씨 — 빈칸이면 오케스트라 이름
-    parts: [
-      { part: '제1바이올린', en: 'Violin I', names: [] },
-      { part: '제2바이올린', en: 'Violin II', names: [] },
-      { part: '비올라', en: 'Viola', names: [] },
-      { part: '첼로', en: 'Cello', names: [] },
-      { part: '콘트라베이스', en: 'Contrabass', names: [] },
-      { part: '플루트', en: 'Flute', names: [] },
-      { part: '클라리넷', en: 'Clarinet', names: [] },
-      { part: '피아노', en: 'Piano', names: [] }
+    staff: [             // 늘 보이는 세 분 (지휘·단장·총무)
+      { role: '지휘', name: '윤영일' },
+      { role: '단장', name: '전선희' },
+      { role: '총무', name: '김선혜' }
+    ],
+    parts: [             // [단원 모두 보기]를 누르면 펼쳐지는 파트별 명단 (받은 순서 그대로)
+      { part: '제1바이올린', en: 'Violin I', names: ['현미성', '최미선', '김혜진', '이순옥', '임소영', '오선주'] },
+      { part: '제2바이올린', en: 'Violin II', names: ['허민경', '김진윤', '조경희', '정숙연', '임채은'] },
+      { part: '비올라', en: 'Viola', names: ['김선혜'] },
+      { part: '첼로', en: 'Cello', names: ['신혜림', '김남능', '이건호', '문경희', '안순금', '전선희'] },
+      { part: '콘트라베이스', en: 'Contrabass', names: ['박윤경'] },
+      { part: '플루트', en: 'Flute', names: ['이순희', '김일명'] },
+      { part: '클라리넷', en: 'Clarinet', names: ['안상면', '진두섭', '김명숙', '윤미선'] },
+      { part: '피아노', en: 'Piano', names: ['천호정'] }
     ]
   },
 
