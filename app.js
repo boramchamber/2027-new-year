@@ -302,20 +302,38 @@ document.getElementById('app').innerHTML = `
   // 연주자 이름 줄 (앙상블) — 이름이 하나도 없으면 안 보임
   // 미리 보기: ?preview=players 면 빈 이름 자리에 '연주자 이름'을 채워 디자인을 보여 줌
   var previewPlayers = /[?&]preview=[^&#]*players/.test(location.search);
+  // 악기별로 묶음: { part: '바이올린', names: ['윤영일', '허민경'] } — 이름만 쓴 '김보람', { part, name } 도 받음
+  // 악기가 있으면 악기마다 한 줄(왼쪽 금색 악기 · 오른쪽 이름), 악기가 없으면 금색 음표 + 이름 한 줄
   function players(list) {
     if (!list) return '';
-    list = list.map(function (p) { return typeof p === 'string' ? { name: p } : (p || {}); });
+    var gs = [];
+    list.forEach(function (p) {
+      if (typeof p === 'string') p = { names: [p] };
+      p = p || {};
+      var names = (p.names || (p.name !== undefined ? [p.name] : [])).slice();
+      var last = gs[gs.length - 1];
+      if (last && (last.part || '') === (p.part || '')) last.names = last.names.concat(names);   // 같은 악기는 한 줄로
+      else gs.push({ part: p.part || '', names: names });
+    });
     if (previewPlayers) {
-      if (!list.length) list = [{}, {}];
-      list = list.map(function (p) { return { part: p.part, name: p.name || '연주자 이름' }; });
+      if (!gs.length) gs = [{ part: '', names: ['', ''] }];
+      gs.forEach(function (g) { g.names = (g.names.length ? g.names : ['']).map(function (n) { return n || '연주자 이름'; }); });
     }
-    list = list.filter(function (p) { return p.name; });
-    if (!list.length) return '';
-    return '<span class="pl"><svg class="pl-ic" viewBox="0 0 12 14" aria-hidden="true"><path d="M4.2 11.2V2.4l6.3-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="2.6" cy="11.3" rx="2.1" ry="1.6"/><ellipse cx="8.9" cy="9.6" rx="2.1" ry="1.6"/></svg>' +
-      list.map(function (p, i) {
-        return '<span class="pp">' + (p.part ? '<i>' + esc(p.part) + '</i>' : '') + esc(p.name) +
-          (i < list.length - 1 ? '<b class="pd">·</b>' : '') + '</span>';
-      }).join(' ') + '</span>';
+    gs.forEach(function (g) { g.names = g.names.filter(Boolean); });
+    gs = gs.filter(function (g) { return g.names.length; });
+    if (!gs.length) return '';
+    var nm = function (names) {
+      return names.map(function (n, i) {
+        return '<span class="pp">' + esc(n) + (i < names.length - 1 ? '<b class="pd">·</b>' : '') + '</span>';   // 점은 앞 이름에 붙여 줄 맨 앞으로 넘어가지 않게
+      }).join(' ');
+    };
+    if (!gs.some(function (g) { return g.part; })) {
+      return '<span class="pl"><svg class="pl-ic" viewBox="0 0 12 14" aria-hidden="true"><path d="M4.2 11.2V2.4l6.3-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="2.6" cy="11.3" rx="2.1" ry="1.6"/><ellipse cx="8.9" cy="9.6" rx="2.1" ry="1.6"/></svg>' +
+        nm([].concat.apply([], gs.map(function (g) { return g.names; }))) + '</span>';
+    }
+    return '<span class="pl parts">' + gs.map(function (g) {
+      return '<i class="pk">' + esc(g.part) + '</i><span class="pn">' + nm(g.names) + '</span>';
+    }).join('') + '</span>';
   }
 
   // 프로그램 — 묶음마다 1번부터

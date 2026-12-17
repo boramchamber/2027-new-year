@@ -266,7 +266,14 @@ section { padding: 52px 24px; }
 }
 .piece .pl-ic { display: inline-block; width: 10px; height: 12px; margin-right: 6px; vertical-align: -1px; color: var(--gold); fill: var(--gold); }
 .piece .pp { font-weight: 500; white-space: nowrap; }
-.piece .pp i { font-style: normal; font-size: 11px; color: var(--gold); letter-spacing: .02em; margin-right: 4px; }
+/* 악기별 줄 — 왼쪽 금색 악기 이름(세로로 맞춤) · 오른쪽 이름 */
+.piece .pl.parts { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; align-items: baseline; }
+.piece .pk {
+  font-style: normal; font-size: 11.5px; font-weight: 500; color: var(--gold); letter-spacing: .02em; white-space: nowrap;
+  padding-left: 9px; position: relative;
+}
+.piece .pk::before { content: ''; position: absolute; left: 0; top: .62em; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: .75; }
+.piece .pn { min-width: 0; }
 .piece .pd { font-weight: 400; color: var(--gold); margin: 0 2px 0 6px; }
 .piece .chev { width: 18px; height: 18px; color: var(--gold); transition: transform .25s ease; }
 .piece[open] .chev { transform: rotate(180deg); }

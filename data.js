@@ -35,7 +35,8 @@ window.INVITE = {
   // - composer : 작곡가를 모르면 '' (화면에 안 보임)
   // - desc     : 일반 관객용 쉬운 설명 1~2문장. 사실로 확인된 것만 씁니다.
   // - players  : 연주자 이름 (앙상블). 비어 있으면 화면에 안 보임. 이름만 쓰거나 악기와 함께 씁니다.
-  //              예) players: ['김보람', '이챔버']   또는   players: [{ part: '플루트', name: '김보람' }]
+  //              악기별로: players: [{ part: '바이올린', names: ['김보람', '이챔버'] }, { part: '첼로', names: ['박음악'] }]
+  //              (악기마다 한 줄로 나옵니다. 악기 없이 이름만: players: ['김보람', '이챔버'])
   //              미리 보기: 링크 끝에 ?preview=players 를 붙이면 빈 칸에 '연주자 이름'이 채워진 모습이 보입니다.
   // - art      : 곡 그림 이름 (art.js) — autumn·ocean·grandpa·graduation·toreador·waltz·candle·together·tango·bells·letter·wind
   program: [
@@ -75,10 +76,10 @@ window.INVITE = {
           players: [] },
         { title: '바람이 불어오는 곳', note: '플루트 이중주', composer: '', art: 'wind',
           desc: '김광석이 부른 노래를 플루트 두 대가 주고받으며 들려드려요. 바람 따라 길을 나서는 듯 맑고 홀가분한 선율입니다.',
-          players: [{ part: '플루트', name: '' }, { part: '플루트', name: '' }] },
+          players: [{ part: '플루트', names: ['', ''] }] },
         { title: 'Por una Cabeza', note: '영화 〈여인의 향기〉 OST', composer: 'C. Gardel', art: 'tango',
           desc: "영화 〈여인의 향기〉에서 알 파치노가 탱고를 추는 장면에 흐르는 음악이에요. '말 머리 하나 차이로'라는 뜻의 제목처럼 아슬아슬하고 정열적인 탱고 선율입니다.",
-          players: [] }
+          players: [{ part: '바이올린', names: ['윤영일', '허민경'] }, { part: '비올라', names: ['김선혜'] }, { part: '첼로', names: ['이건호'] }] }
       ]
     }
   ],
