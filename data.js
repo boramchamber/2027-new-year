@@ -46,14 +46,14 @@ window.INVITE = {
       en: 'Tutti',
       desc: '단원 모두가 함께 들려드리는 무대입니다.',
       pieces: [
-        { title: 'The Ludlows', note: '영화 〈가을의 전설〉 OST', composer: 'J. Horner', art: 'autumn',
-          desc: '브래드 피트가 주연한 영화 〈가을의 전설〉의 대표 선율이에요. 끝없는 들판과 붉은 가을 노을이 떠오르는, 웅장하면서도 그리운 음악입니다.' },
-        { title: "How Far I'll Go", note: '디즈니 〈모아나〉 OST', composer: 'L. M. Miranda', art: 'ocean',
-          desc: '바다 너머 더 먼 곳으로 나아가고 싶은 소녀 모아나의 마음을 담은 노래예요. 새해, 새로운 꿈을 꾸는 모든 분께 드립니다.' },
         { title: "Grandpapa's Eleven Month", note: '할아버지의 11개월', composer: '', art: 'grandpa',
           desc: "제목은 '할아버지의 11개월'이라는 뜻이에요. 할아버지와 함께한 계절을 떠올리며 들어 보세요." },
         { title: 'Pomp and Circumstance', note: '위풍당당 행진곡', composer: 'E. Elgar', art: 'graduation',
           desc: '졸업식에서 한 번쯤 들어 보셨을 바로 그 곡! 영국 작곡가 엘가의 행진곡으로, 새 출발을 축하하는 당당한 선율입니다.' },
+        { title: "How Far I'll Go", note: '디즈니 〈모아나〉 OST', composer: 'L. M. Miranda', art: 'ocean',
+          desc: '바다 너머 더 먼 곳으로 나아가고 싶은 소녀 모아나의 마음을 담은 노래예요. 새해, 새로운 꿈을 꾸는 모든 분께 드립니다.' },
+        { title: 'The Ludlows', note: '영화 〈가을의 전설〉 OST', composer: 'J. Horner', art: 'autumn',
+          desc: '브래드 피트가 주연한 영화 〈가을의 전설〉의 대표 선율이에요. 끝없는 들판과 붉은 가을 노을이 떠오르는, 웅장하면서도 그리운 음악입니다.' },
         { title: 'The Toreadors', note: '오페라 〈카르멘〉 중', composer: 'G. Bizet', art: 'toreador',
           desc: '오페라 〈카르멘〉에서 투우사들이 경기장에 들어서는 장면의 음악이에요. 신나는 리듬에 저절로 박수가 나옵니다.' }
       ]
