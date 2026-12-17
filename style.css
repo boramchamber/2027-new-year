@@ -539,17 +539,18 @@ section { padding: 52px 24px; }
 .addr .parking { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
 /* 단원 소개 — 프로그램 책자 맨 끝: 지휘·단장·총무 3칸(금색 칸막이) + [단원 모두 보기]로 펼치는 파트별 명단 */
-.members { margin-top: 42px; }
-.mem-staff { display: grid; grid-template-columns: repeat(3, 1fr); margin: 16px 0 0; }
+.members { margin: 2px 0 8px; }   /* 전체 합주 제목·설명 바로 아래 */
+.mem-body { animation: open-d .35s ease; }
+.mem-staff { display: grid; grid-template-columns: repeat(3, 1fr); margin: 18px 0 0; }
 .mem-staff .ms { position: relative; text-align: center; padding: 2px 4px; }
 .mem-staff .ms + .ms::before { content: ''; position: absolute; left: 0; top: 12%; bottom: 12%; width: 1px; background: linear-gradient(transparent, rgba(192,138,62,.6), transparent); }
 .mem-staff i { display: block; font-style: normal; font-size: 12px; color: var(--gold); letter-spacing: .3em; padding-left: .3em; }
 .mem-staff b { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; color: var(--wine-deep); letter-spacing: .1em; padding-left: .1em; }
-.mem-more { margin-top: 20px; text-align: center; }
+.mem-more { text-align: center; }
 .mem-more summary {
   display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer;
-  padding: 9px 20px; border: 1px solid rgba(192,138,62,.7); border-radius: 999px; background: #fffdf8;
-  color: var(--wine); font-size: 14px; font-weight: 500; -webkit-tap-highlight-color: transparent;
+  padding: 7px 18px; border: 1px solid rgba(192,138,62,.7); border-radius: 999px; background: #fffdf8;
+  color: var(--wine); font-size: 13.5px; font-weight: 500; -webkit-tap-highlight-color: transparent;
 }
 .mem-more summary::-webkit-details-marker { display: none; }
 .mem-more summary svg { width: 16px; height: 16px; color: var(--gold); transition: transform .25s ease; }
@@ -558,7 +559,6 @@ section { padding: 52px 24px; }
 .mem-more[open] .close-t { display: inline; }
 .roster {
   margin-top: 16px; text-align: left; border-top: 1px solid rgba(192,138,62,.5); border-bottom: 1px solid rgba(192,138,62,.5);
-  animation: open-d .35s ease;
 }
 .roster .pt { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 11px 4px; border-bottom: 1px dotted rgba(192,138,62,.55); }
 .roster .pt:last-child { border-bottom: 0; }

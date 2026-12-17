@@ -127,10 +127,10 @@ document.getElementById('app').innerHTML = `
     ${ORN}
     <p class="program-hint">곡을 누르면 쉬운 설명이 펼쳐져요</p>
     <div id="program"></div>
+    <!-- 단원 소개 — 그리고 나서 전체 합주 제목·설명 바로 아래로 옮겨짐: 버튼 하나만 보이고 누르면 지휘·단장·총무 + 파트별 명단 -->
     <div class="members" id="members" hidden>
-      <div class="group"><div class="g-en en">Orchestra</div><h3 class="serif" id="sec-members-title">함께하는 단원</h3><p id="mem-sub"></p></div>
-      <div class="mem-staff" id="mem-staff"></div>
-      <details class="mem-more" id="mem-more" hidden><summary><span class="open-t">단원 모두 보기</span><span class="close-t">접기</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="roster" id="roster"></div></details>
+      <details class="mem-more" id="mem-more"><summary><span class="open-t" id="mem-open">함께하는 단원 보기</span><span class="close-t">접기</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="mem-body"><div class="mem-staff" id="mem-staff"></div><div class="roster" id="roster"></div></div></details>
     </div>
     <p class="program-note" id="program-note"></p>
   </section>
@@ -463,8 +463,7 @@ document.getElementById('app').innerHTML = `
       return { part: p.part, en: p.en, names: names };
     }).filter(function (p) { return p.names.length; });
     if (!parts.length && !staff.length) return;
-    if (M.title) $('sec-members-title').textContent = M.title;
-    $('mem-sub').textContent = M.sub || D.orchestra || '';
+    if (M.title) $('mem-open').textContent = M.title + ' 보기';
     $('mem-staff').innerHTML = staff.map(function (x) {
       return '<div class="ms"><i>' + esc(x.role || '') + '</i><b class="serif">' + esc(x.name) + '</b></div>';
     }).join('');
@@ -477,9 +476,11 @@ document.getElementById('app').innerHTML = `
               (i < p.names.length - 1 ? '<b class="pd">·</b>' : '') + '</span>';   // 점은 앞 이름에 붙여 줄 맨 앞으로 넘어가지 않게
           }).join(' ') + '</div></div>';
       }).join('');
-      $('mem-more').hidden = false;
     }
     $('members').hidden = false;
+    // 전체 합주(첫 묶음) 제목·설명 바로 아래로 옮김 — 2026-12-17 "단원 표시는 전체 합주 제목 쪽에"
+    var g1 = document.querySelector('#program .group');
+    if (g1) g1.parentNode.insertBefore($('members'), g1.nextSibling);
   })();
 
   // 오시는 길
@@ -567,7 +568,7 @@ document.getElementById('app').innerHTML = `
     stamp.innerHTML = '<b class="serif">공연 종료</b><span class="en">Thank you</span>';
     $('info').appendChild(stamp);
     setText('#sec-program .sec-title', esc(E.programTitle || ''));
-    setText('#sec-members-title', esc(E.membersTitle || ''));
+    if (E.membersTitle) setText('#mem-open', esc(E.membersTitle + ' 보기'));
     $('program-note').hidden = true;
     var hint = document.querySelector('.program-hint'); if (hint) hint.textContent = hasPlayers ? '곡을 누르면 설명과 연주자가 펼쳐져요' : '곡을 누르면 설명이 펼쳐져요';
     setText('footer .sec-label', esc(E.closingLabel || ''));
