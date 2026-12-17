@@ -292,7 +292,7 @@ document.getElementById('app').innerHTML = `
 
   // 연주자 이름 줄 (앙상블) — 이름이 하나도 없으면 안 보임
   // 미리 보기: ?preview=players 면 빈 이름 자리에 '연주자 이름'을 채워 디자인을 보여 줌
-  var previewPlayers = /[?&]preview=players\b/.test(location.search);
+  var previewPlayers = /[?&]preview=[^&#]*players/.test(location.search);
   function players(list) {
     if (!list) return '';
     list = list.map(function (p) { return typeof p === 'string' ? { name: p } : (p || {}); });
@@ -303,9 +303,10 @@ document.getElementById('app').innerHTML = `
     list = list.filter(function (p) { return p.name; });
     if (!list.length) return '';
     return '<span class="pl"><svg class="pl-ic" viewBox="0 0 12 14" aria-hidden="true"><path d="M4.2 11.2V2.4l6.3-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="2.6" cy="11.3" rx="2.1" ry="1.6"/><ellipse cx="8.9" cy="9.6" rx="2.1" ry="1.6"/></svg>' +
-      list.map(function (p) {
-        return '<span class="pp">' + (p.part ? '<i>' + esc(p.part) + '</i>' : '') + esc(p.name) + '</span>';
-      }).join('<b class="pd">·</b>') + '</span>';
+      list.map(function (p, i) {
+        return '<span class="pp">' + (p.part ? '<i>' + esc(p.part) + '</i>' : '') + esc(p.name) +
+          (i < list.length - 1 ? '<b class="pd">·</b>' : '') + '</span>';
+      }).join(' ') + '</span>';
   }
 
   // 프로그램 — 묶음마다 1번부터
