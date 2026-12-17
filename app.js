@@ -303,7 +303,9 @@ document.getElementById('app').innerHTML = `
   // 미리 보기: ?preview=players 면 빈 이름 자리에 '연주자 이름'을 채워 디자인을 보여 줌
   var previewPlayers = /[?&]preview=[^&#]*players/.test(location.search);
   // 악기별로 묶음: { part: '바이올린', names: ['윤영일', '허민경'] } — 이름만 쓴 '김보람', { part, name } 도 받음
-  // 악기가 있으면 악기마다 한 줄(왼쪽 금색 악기 · 오른쪽 이름), 악기가 없으면 금색 음표 + 이름 한 줄
+  // 곡을 눌러 펼치면 설명 상자 위에 가운데 정렬 한 줄로: 바이올린 윤영일 · 허민경 | 비올라 김선혜 | 첼로 이건호
+  // (폭이 모자라면 악기 단위로 다음 줄로 넘어감 — 점·세로줄은 앞 이름에 붙여 줄 맨 앞에 오지 않게)
+  var hasPlayers = false;
   function players(list) {
     if (!list) return '';
     var gs = [];
@@ -312,7 +314,7 @@ document.getElementById('app').innerHTML = `
       p = p || {};
       var names = (p.names || (p.name !== undefined ? [p.name] : [])).slice();
       var last = gs[gs.length - 1];
-      if (last && (last.part || '') === (p.part || '')) last.names = last.names.concat(names);   // 같은 악기는 한 줄로
+      if (last && (last.part || '') === (p.part || '')) last.names = last.names.concat(names);   // 같은 악기는 한 묶음으로
       else gs.push({ part: p.part || '', names: names });
     });
     if (previewPlayers) {
@@ -322,18 +324,19 @@ document.getElementById('app').innerHTML = `
     gs.forEach(function (g) { g.names = g.names.filter(Boolean); });
     gs = gs.filter(function (g) { return g.names.length; });
     if (!gs.length) return '';
-    var nm = function (names) {
-      return names.map(function (n, i) {
-        return '<span class="pp">' + esc(n) + (i < names.length - 1 ? '<b class="pd">·</b>' : '') + '</span>';   // 점은 앞 이름에 붙여 줄 맨 앞으로 넘어가지 않게
-      }).join(' ');
-    };
-    if (!gs.some(function (g) { return g.part; })) {
-      return '<span class="pl"><svg class="pl-ic" viewBox="0 0 12 14" aria-hidden="true"><path d="M4.2 11.2V2.4l6.3-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="2.6" cy="11.3" rx="2.1" ry="1.6"/><ellipse cx="8.9" cy="9.6" rx="2.1" ry="1.6"/></svg>' +
-        nm([].concat.apply([], gs.map(function (g) { return g.names; }))) + '</span>';
-    }
-    return '<span class="pl parts">' + gs.map(function (g) {
-      return '<i class="pk">' + esc(g.part) + '</i><span class="pn">' + nm(g.names) + '</span>';
-    }).join('') + '</span>';
+    hasPlayers = true;
+    var anyPart = gs.some(function (g) { return g.part; });
+    var out = [];
+    gs.forEach(function (g, gi) {
+      g.names.forEach(function (n, i) {
+        var lastName = i === g.names.length - 1;
+        out.push('<span class="pp">' + (i === 0 && g.part ? '<i class="pk">' + esc(g.part) + '</i>' : '') + esc(n) +
+          (!lastName ? '<b class="pd">·</b>' : (gi < gs.length - 1 ? '<b class="gs"></b>' : '')) + '</span>');
+      });
+    });
+    return '<div class="pl">' + (anyPart ? '' :
+      '<svg class="pl-ic" viewBox="0 0 12 14" aria-hidden="true"><path d="M4.2 11.2V2.4l6.3-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="2.6" cy="11.3" rx="2.1" ry="1.6"/><ellipse cx="8.9" cy="9.6" rx="2.1" ry="1.6"/></svg>') +
+      out.join(' ') + '</div>';
   }
 
   // 프로그램 — 묶음마다 1번부터
@@ -352,16 +355,18 @@ document.getElementById('app').innerHTML = `
         art = art.replace('viewBox="0 0 320 150"', 'viewBox="' + x + ' 0 150 150"');
         var row = '<span class="no en">' + pad2(k + 1) + '</span><span class="thumb">' + art + '</span>' +
           '<span class="txt"><span class="t serif">' + esc(s.title) + '</span>' +
-          (meta ? '<span class="m">' + meta + '</span>' : '') + players(s.players) + '</span>';
+          (meta ? '<span class="m">' + meta + '</span>' : '') + '</span>';
+        var pl = players(s.players);   // 연주자는 펼친 칸 안에
         var st = ' st" style="--i:' + (k + 1);
-        if (!s.desc) return '<div class="piece' + st + '"><div class="row">' + row + '<span></span></div></div>';
+        if (!s.desc && !pl) return '<div class="piece' + st + '"><div class="row">' + row + '<span></span></div></div>';
         return '<details class="piece' + st + '"><summary class="row">' + row +
           '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '</summary><p class="d">' + esc(s.desc) + '</p></details>';
+          '</summary>' + pl + (s.desc ? '<p class="d">' + esc(s.desc) + '</p>' : '') + '</details>';
       }).join('');
       return head + '<div class="pieces">' + items + '</div>';
     }).join('');
     $('program-note').textContent = D.programNote || '';
+    if (hasPlayers) { var ph = document.querySelector('.program-hint'); if (ph) ph.textContent = '곡을 누르면 쉬운 설명과 연주자가 펼쳐져요'; }
   } else {
     $('sec-program').hidden = true;
   }
@@ -558,7 +563,7 @@ document.getElementById('app').innerHTML = `
     setText('#sec-program .sec-title', esc(E.programTitle || ''));
     setText('#sec-members-title', esc(E.membersTitle || ''));
     $('program-note').hidden = true;
-    var hint = document.querySelector('.program-hint'); if (hint) hint.textContent = '곡을 누르면 설명이 펼쳐져요';
+    var hint = document.querySelector('.program-hint'); if (hint) hint.textContent = hasPlayers ? '곡을 누르면 설명과 연주자가 펼쳐져요' : '곡을 누르면 설명이 펼쳐져요';
     setText('footer .sec-label', esc(E.closingLabel || ''));
     if (E.closing) { var cl = document.querySelector('footer .closing'); cl.innerHTML = E.closing + '<small id="closing-date">' + esc(dateText) + '</small>'; }
     $('share').hidden = true; $('calendar').hidden = true;
