@@ -366,6 +366,7 @@ document.getElementById('app').innerHTML = `
       return head + '<div class="pieces">' + items + '</div>';
     }).join('');
     $('program-note').textContent = D.programNote || '';
+    $('program-note').hidden = !D.programNote;
     if (hasPlayers) { var ph = document.querySelector('.program-hint'); if (ph) ph.textContent = '곡을 누르면 쉬운 설명과 연주자가 펼쳐져요'; }
   } else {
     $('sec-program').hidden = true;

@@ -83,7 +83,7 @@ window.INVITE = {
       ]
     }
   ],
-  programNote: '곡목은 변경될 수 있습니다.',
+  programNote: '',   // 프로그램 맨 아래 작은 안내 (예: '곡목은 변경될 수 있습니다.') — 빈칸이면 안 보임 (2026-12-17 뺌)
 
   conductor: {
     name: '윤영일',
