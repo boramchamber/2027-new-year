@@ -64,22 +64,31 @@ window.INVITE = {
       pieces: [
         { title: '사랑으로', note: '', composer: '', art: 'together',
           desc: '많은 분이 함께 따라 부를 수 있는 우리 노래예요. 서로를 아끼고 감싸 주는 마음을 담아 들려드립니다.',
-          players: [] },
+          players: [{ part: '바이올린', names: ['김진윤'] },   // Vn1
+                    { part: '바이올린', names: ['조경희'] },   // Vn2
+                    { part: '첼로', names: ['김남능'] }] },
         { title: '캐논변주곡', note: 'Canon in D', composer: 'J. Pachelbel', art: 'bells',
           desc: '결혼식에서 자주 들으셨을 바로 그 선율이에요. 같은 낮은 음 진행이 되풀이되는 위로 멜로디가 돌림노래처럼 차례차례 겹쳐지며 점점 풍성해집니다.',
-          players: [] },
+          players: [{ part: '바이올린', names: ['최미선'] },   // Vn1
+                    { part: '바이올린', names: ['현미성'] },   // Vn2
+                    { part: '바이올린', names: [] },   // Vn3 — 받은 글: '정숙연or윤영일' (정해지면 이름 넣기)
+                    { part: '첼로', names: ['안순금'] }] },
         { title: 'Ave Maria', note: '', composer: '', art: 'candle',
           desc: "'아베 마리아'는 라틴어로 '마리아님, 기뻐하소서'라는 기도의 첫마디예요. 촛불을 켜 둔 듯 고요하고 따뜻한 노래입니다.",
-          players: [] },
+          players: [{ part: '첼로', names: ['김남능'] }, { part: '피아노', names: ['천호정'] }] },
         { title: 'The Last Waltz', note: '영화 〈올드보이〉 OST', composer: '', art: 'waltz',
           desc: '영화 〈올드보이〉에 흐르는 왈츠예요. 쿵-짝-짝, 세 박자에 맞춰 춤추듯 흐르는 선율이 애틋하게 마음을 울립니다.',
-          players: [] },
+          players: [{ part: '클라리넷', names: ['안상면'] }, { part: '바이올린', names: ['현미성'] },
+                    { part: '첼로', names: ['전선희'] }, { part: '피아노', names: ['천호정'] }] },
         { title: '바람이 불어오는 곳', note: '플루트 이중주', composer: '', art: 'wind',
           desc: '김광석이 부른 노래를 플루트 두 대가 주고받으며 들려드려요. 바람 따라 길을 나서는 듯 맑고 홀가분한 선율입니다.',
-          players: [{ part: '플루트', names: ['', ''] }] },
+          players: [{ part: '플루트', names: ['이순희'] },   // Fl1
+                    { part: '플루트', names: ['김일명'] }] },   // Fl2
         { title: 'Por una Cabeza', note: '영화 〈여인의 향기〉 OST', composer: 'C. Gardel', art: 'tango',
           desc: "영화 〈여인의 향기〉에서 알 파치노가 탱고를 추는 장면에 흐르는 음악이에요. '말 머리 하나 차이로'라는 뜻의 제목처럼 아슬아슬하고 정열적인 탱고 선율입니다.",
-          players: [{ part: '바이올린', names: ['윤영일', '허민경'] }, { part: '비올라', names: ['김선혜'] }, { part: '첼로', names: ['이건호'] }] }
+          players: [{ part: '바이올린', names: ['윤영일'] },   // Vn1
+                    { part: '바이올린', names: ['허민경'] },   // Vn2
+                    { part: '비올라', names: ['김선혜'] }, { part: '첼로', names: ['이건호'] }] }
       ]
     }
   ],
