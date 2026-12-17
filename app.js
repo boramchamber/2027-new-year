@@ -290,6 +290,24 @@ document.getElementById('app').innerHTML = `
     '<div class="tk-stub"><span class="en">Admission</span><b class="serif">' + esc(D.admission ? '입장 ' + D.admission : '초대') + '</b></div>' +
     '<i class="notch t"></i><i class="notch b"></i>';
 
+  // 연주자 이름 줄 (앙상블) — 이름이 하나도 없으면 안 보임
+  // 미리 보기: ?preview=players 면 빈 이름 자리에 '연주자 이름'을 채워 디자인을 보여 줌
+  var previewPlayers = /[?&]preview=players\b/.test(location.search);
+  function players(list) {
+    if (!list) return '';
+    list = list.map(function (p) { return typeof p === 'string' ? { name: p } : (p || {}); });
+    if (previewPlayers) {
+      if (!list.length) list = [{}, {}];
+      list = list.map(function (p) { return { part: p.part, name: p.name || '연주자 이름' }; });
+    }
+    list = list.filter(function (p) { return p.name; });
+    if (!list.length) return '';
+    return '<span class="pl"><svg class="pl-ic" viewBox="0 0 12 14" aria-hidden="true"><path d="M4.2 11.2V2.4l6.3-1.6v8.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="2.6" cy="11.3" rx="2.1" ry="1.6"/><ellipse cx="8.9" cy="9.6" rx="2.1" ry="1.6"/></svg>' +
+      list.map(function (p) {
+        return '<span class="pp">' + (p.part ? '<i>' + esc(p.part) + '</i>' : '') + esc(p.name) + '</span>';
+      }).join('<b class="pd">·</b>') + '</span>';
+  }
+
   // 프로그램 — 묶음마다 1번부터
   var groups = (D.program || []).filter(function (g) { return g.pieces && g.pieces.length; });
   if (groups.length) {
@@ -306,7 +324,7 @@ document.getElementById('app').innerHTML = `
         art = art.replace('viewBox="0 0 320 150"', 'viewBox="' + x + ' 0 150 150"');
         var row = '<span class="no en">' + pad2(k + 1) + '</span><span class="thumb">' + art + '</span>' +
           '<span class="txt"><span class="t serif">' + esc(s.title) + '</span>' +
-          (meta ? '<span class="m">' + meta + '</span>' : '') + '</span>';
+          (meta ? '<span class="m">' + meta + '</span>' : '') + players(s.players) + '</span>';
         var st = ' st" style="--i:' + (k + 1);
         if (!s.desc) return '<div class="piece' + st + '"><div class="row">' + row + '<span></span></div></div>';
         return '<details class="piece' + st + '"><summary class="row">' + row +
