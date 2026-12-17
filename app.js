@@ -489,7 +489,7 @@ document.getElementById('app').innerHTML = `
           '<path d="M12 17.6c-2.3-1.5-3.7-2.8-3.7-4.4 0-1 .8-1.8 1.8-1.8.8 0 1.4.4 1.9 1.1.5-.7 1.1-1.1 1.9-1.1 1 0 1.8.8 1.8 1.8 0 1.6-1.4 2.9-3.7 4.4z" fill="#c9586b"/></svg>' +
           esc(x.name) +
           '<svg class="sup-sp" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0C5.6 3.4 6.6 4.4 10 5 6.6 5.6 5.6 6.6 5 10 4.4 6.6 3.4 5.6 0 5 3.4 4.4 4.4 3.4 5 0Z" fill="#c08a3e"/></svg>' +
-          '</span></div></div>';
+          '</span>' + (x.note ? ' <span class="sup-note">(' + esc(x.note) + ')</span>' : '') + '</div></div>';   // 이름 옆 흐린 괄호
       }).join(''));
       $('mem-more').hidden = false;
     }

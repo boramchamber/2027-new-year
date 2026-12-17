@@ -150,7 +150,7 @@ window.INVITE = {
       { part: '피아노', en: 'Piano', names: ['천호정'] }
     ],
     supporters: [        // 명단 맨 아래 한 줄(연분홍) — 무대 밖에서 함께하는 분 (2026-12-17)
-      { role: '무대 서포터', en: 'Stage Supporter', name: '임채은' }   // 공연 사진 등 무대 뒤를 챙기는 역할
+      { role: '무대 서포터', en: 'Stage Supporter', name: '임채은', note: '바이올린 2, 3 파트' }   // 공연 사진 등 무대 뒤를 챙기는 역할, note = 이름 옆 흐린 괄호
     ]
   },
 
