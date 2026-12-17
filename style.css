@@ -11,6 +11,10 @@
   --paper: #fffaf2;
   --cream: #f8eedd;
   --outside: #efe4d3;
+  /* 유럽풍 다마스크 벽지 — 금색 백합·덩굴 무늬 + 양파 모양(오지) 격자, 아주 옅게 (원본: 스크래치 damask.svg) */
+  --damask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22104%22 height=%22150%22 viewBox=%220 0 104 150%22%3E%3Cdefs%3E%3Cg id=%22h%22%3E%3Cpath d=%22M0-40C7-33 11-24 9-15 7-8 3-4 0 0Z%22/%3E%3Cpath d=%22M1-42C3-47 6-49 9-48 7-46 4-44 1-42Z%22/%3E%3Cpath d=%22M3-6C10-6 17-11 19-19 20-25 16-29 12-27 8-25 9-19 13-19%22 fill=%22none%22 stroke=%22%23c08a3e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M12-27C14-33 19-36 24-34 21-32 18-30 12-27Z%22/%3E%3Cpath d=%22M2 2C10 3 18 8 22 17 23 22 21 26 17 25 13 24 14 19 18 19%22 fill=%22none%22 stroke=%22%23c08a3e%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M0 4C5 10 7 17 5 24 3 30 1 33 0 35Z%22/%3E%3Cpath d=%22M22 17C27 15 31 18 31 23 28 21 25 20 22 17Z%22/%3E%3Ccircle cx=%2216%22 cy=%22-38%22 r=%221.6%22/%3E%3Ccircle cx=%2226%22 cy=%224%22 r=%221.5%22/%3E%3Ccircle cx=%226%22 cy=%2240%22 r=%221.3%22/%3E%3C/g%3E%3Cg id=%22m%22%3E%3Cg transform=%22scale(.84)%22%3E%3Cuse href=%22%23h%22/%3E%3Cuse href=%22%23h%22 transform=%22scale(-1,1)%22/%3E%3Ccircle cx=%220%22 cy=%22-48%22 r=%222%22/%3E%3Ccircle cx=%220%22 cy=%2240%22 r=%221.8%22/%3E%3C/g%3E%3C/g%3E%3Cg id=%22r%22%3E%3Cpath d=%22M0-6C2-2 2 2 0 6-2 2-2-2 0-6Z%22/%3E%3Cpath d=%22M-6 0C-2-2 2-2 6 0 2 2-2 2-6 0Z%22/%3E%3Ccircle r=%221.2%22 fill=%22%23fffaf2%22/%3E%3C/g%3E%3C/defs%3E%3Cg fill=%22%23c08a3e%22 opacity=%22.09%22%3E%3Cpath d=%22M52 0C52 30 104 45 104 75S52 120 52 150M52 0C52 30 0 45 0 75S52 120 52 150%22 fill=%22none%22 stroke=%22%23c08a3e%22 stroke-width=%22.9%22/%3E%3Cuse href=%22%23m%22 x=%2252%22 y=%2275%22/%3E%3Cuse href=%22%23m%22 x=%220%22 y=%220%22/%3E%3Cuse href=%22%23m%22 x=%22104%22 y=%220%22/%3E%3Cuse href=%22%23m%22 x=%220%22 y=%22150%22/%3E%3Cuse href=%22%23m%22 x=%22104%22 y=%22150%22/%3E%3Cuse href=%22%23r%22 x=%2252%22 y=%220%22/%3E%3Cuse href=%22%23r%22 x=%2252%22 y=%22150%22/%3E%3Cuse href=%22%23r%22 x=%220%22 y=%2275%22/%3E%3Cuse href=%22%23r%22 x=%22104%22 y=%2275%22/%3E%3C/g%3E%3C/svg%3E");
+  /* 금색 장식 띠 가운데 무늬 (마름모 + 덩굴) */
+  --band: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2220%22 viewBox=%220 0 96 20%22%3E%3Cg fill=%22none%22 stroke=%22%23d9b56e%22 stroke-width=%221%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M48 2L56 10 48 18 40 10Z%22/%3E%3Cpath d=%22M48 6L52 10 48 14 44 10Z%22 fill=%22%23d9b56e%22 stroke=%22none%22/%3E%3Cpath d=%22M40 10C33 10 31 4 25 6 21 8 23 13 27 12%22/%3E%3Cpath d=%22M56 10C63 10 65 4 71 6 75 8 73 13 69 12%22/%3E%3Cpath d=%22M25 6C20 4 14 8 6 10%22/%3E%3Cpath d=%22M71 6C76 4 82 8 90 10%22/%3E%3C/g%3E%3Ccircle cx=%222%22 cy=%2210%22 r=%221.3%22 fill=%22%23d9b56e%22/%3E%3Ccircle cx=%2294%22 cy=%2210%22 r=%221.3%22 fill=%22%23d9b56e%22/%3E%3C/svg%3E");
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -25,7 +29,7 @@ body {
 .page {
   max-width: 480px;
   margin: 0 auto;
-  background: var(--paper);
+  background: var(--paper) var(--damask) 0 0 / 104px 150px repeat;
   min-height: 100vh;
   box-shadow: 0 0 30px rgba(90, 50, 30, .10);
   overflow: hidden;
@@ -138,7 +142,7 @@ section { padding: 52px 24px; }
 .welcome .w b { display: block; font-size: 14px; color: var(--wine); }
 @media (prefers-reduced-motion: reduce) { .reveal .seal { opacity: 1; transform: none; transition: none; } }
 
-.soft { background: var(--cream); }
+.soft { background: transparent; }   /* 벽지가 이어지도록 (예전엔 진한 크림 띠) */
 /* 공연 안내 — 와인색 공연 티켓 */
 .ticket {
   position: relative; display: flex; border-radius: 14px; overflow: hidden; color: #f6ead2;
@@ -173,7 +177,7 @@ section { padding: 52px 24px; }
 }
 .tk-stub .en { writing-mode: vertical-rl; font-size: 14px; color: #e2bf7a; letter-spacing: .22em; }
 .tk-stub b { writing-mode: vertical-rl; font-size: 21px; color: #fff; letter-spacing: .26em; font-weight: 700; }
-.ticket .notch { position: absolute; right: 61px; width: 20px; height: 20px; border-radius: 50%; background: var(--cream); }
+.ticket .notch { position: absolute; right: 61px; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1px rgba(192,138,62,.25); }
 .ticket .notch.t { top: -10px; }
 .ticket .notch.b { bottom: -10px; }
 @media (prefers-reduced-motion: reduce) { .reveal.in .ticket::after, .reveal.in .tk-flake { animation: none; } }
@@ -532,7 +536,7 @@ section { padding: 52px 24px; }
 }
 
 /* 맺음 — 표지와 짝을 이루는 눈 내리는 밤하늘 */
-footer { background: var(--paper); text-align: center; }
+footer { background: transparent; text-align: center; }
 footer .hills { display: block; width: 100%; height: 64px; margin-bottom: -1px; }
 .night {
   position: relative; overflow: hidden; padding: 26px 24px 56px; color: #fff;
