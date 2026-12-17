@@ -78,9 +78,6 @@ window.INVITE = {
           players: [{ part: '플루트', name: '' }, { part: '플루트', name: '' }] },
         { title: 'Por una Cabeza', note: '영화 〈여인의 향기〉 OST', composer: 'C. Gardel', art: 'tango',
           desc: "영화 〈여인의 향기〉에서 알 파치노가 탱고를 추는 장면에 흐르는 음악이에요. '말 머리 하나 차이로'라는 뜻의 제목처럼 아슬아슬하고 정열적인 탱고 선율입니다.",
-          players: [] },
-        { title: '사랑의 인사', note: "Salut d'Amour", composer: 'E. Elgar', art: 'letter',
-          desc: '〈위풍당당 행진곡〉의 작곡가 엘가가 약혼녀에게 선물로 바친 곡이에요. 짧고 다정한 선율이 마음을 포근하게 감싸 줍니다.',
           players: [] }
       ]
     }
