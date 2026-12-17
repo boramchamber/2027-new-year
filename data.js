@@ -7,6 +7,7 @@
  */
 window.INVITE = {
   orchestra: '보람챔버오케스트라',
+  credit: { label: '초대장 제작', name: '이건호' },   // 맨 아래 저작권 문구 밑 한 줄 — name 을 '' 로 두면 안 보임
   title: '보람챔버 신년음악회',
   subtitle: '2027 NEW YEAR CONCERT',
 

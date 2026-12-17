@@ -625,8 +625,14 @@ footer .contact { font-size: 14px; color: rgba(255,255,255,.75); margin-top: 14p
   background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); transform: skewX(-18deg);
 }
 .reveal.in .night .btn.primary::after { animation: tk-shine 5s ease-in-out 1.5s infinite; }
-footer .copy { margin-top: 30px; font-size: 12px; color: rgba(243,217,164,.6); letter-spacing: .08em; }
-footer .rights { margin-top: 6px; font-size: 11px; color: rgba(255,255,255,.42); line-height: 1.6; }
+/* 저작권 — 금색 가는 선(가운데 마름모)으로 구분, 어두운 밤하늘에서도 읽히게 밝게 (2026-12-17) */
+footer .copy { position: relative; margin-top: 34px; padding-top: 24px; font-size: 12.5px; color: rgba(243,217,164,.9); letter-spacing: .06em; }
+footer .copy::before { content: ''; position: absolute; left: 50%; top: -4px; width: 96px; height: 20px; margin-left: -48px; background: var(--band) center / 96px 20px no-repeat; opacity: .85; }
+footer .rights { margin-top: 6px; font-size: 11.5px; color: rgba(255,255,255,.66); line-height: 1.65; }
+footer .credit { margin-top: 14px; font-size: 12px; color: rgba(243,217,164,.8); letter-spacing: .06em; }
+footer .credit .en { display: block; font-size: 13px; color: rgba(217,181,110,.75); letter-spacing: .1em; margin-bottom: 1px; }
+footer .credit b { font-weight: 500; color: #f3d9a4; letter-spacing: .12em; }
+@media (max-width: 360px) { footer .copy .arr { display: block; } footer .rights br { display: none; } }
 @media (prefers-reduced-motion: reduce) { .reveal.in .stars i, .reveal.in .night .btn.primary::after { animation: none; } }
 
 /* 사진·그림 보호: 길게 눌러 저장·선택·끌기 막기 (사진 위에 투명 막을 씌움) */

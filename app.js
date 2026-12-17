@@ -165,7 +165,8 @@ document.getElementById('app').innerHTML = `
           <button class="btn full" type="button" id="calendar" hidden>내 캘린더에 추가</button>
         </div>
         <p class="copy" id="copyright"></p>
-        <p class="rights">이 초대장의 사진·그림·글은 보람챔버오케스트라에 저작권이 있으며<br>허락 없이 복제·배포·다른 곳에 사용할 수 없습니다.</p>
+        <p class="rights">이 초대장의 사진·그림·글은 보람챔버오케스트라에 저작권이 있으며 <br>허락 없이 복제·배포·다른 곳에 사용할 수 없습니다.</p>
+        <p class="credit" id="credit" hidden></p>
       </div>
     </div>
   </footer>
@@ -510,7 +511,12 @@ document.getElementById('app').innerHTML = `
   // 맺음 · 문의 · 저작
   $('closing-date').textContent = dateText + (D.time ? ' ' + timeText(D.time) : '');
   if (D.contact) { $('contact').textContent = D.contact; $('contact').hidden = false; }
-  $('copyright').textContent = '© ' + p[0] + ' ' + D.orchestra + '. All rights reserved.';
+  $('copyright').innerHTML = '© ' + esc(p[0] + ' ' + D.orchestra) + '.<span class="arr"> All rights reserved.</span>';   // 좁은 화면에선 둘째 줄로
+  // 초대장 제작자 (data.js credit) — 저작권 문구 아래 한 줄
+  if (D.credit && D.credit.name) {
+    $('credit').innerHTML = '<i class="en">Invitation by</i>' + esc(D.credit.label || '초대장 제작') + ' · <b>' + esc(D.credit.name) + '</b>';
+    $('credit').hidden = false;
+  }
 
   // 사진·그림은 길게 누르기·우클릭·끌어다 놓기로 저장되지 않게
   document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('.protect, img, svg')) e.preventDefault(); });
