@@ -147,6 +147,10 @@ window.INVITE = {
       { part: '플루트', en: 'Flute', names: ['이순희', '김일명'] },
       { part: '클라리넷', en: 'Clarinet', names: ['안상면', '진두섭', '김명숙', '윤미선'] },
       { part: '피아노', en: 'Piano', names: ['천호정'] }
+    ],
+    supporters: [        // 명단 맨 아래 따로 꾸민 칸 — 무대 밖에서 함께하는 분 (2026-12-17)
+      { role: '무대 서포터', en: 'Stage Supporter', name: '임채은',
+        note: '무대 뒤에서 공연 사진을 담고 살뜰히 챙겨 주는 고마운 분' }
     ]
   },
 

@@ -130,7 +130,7 @@ document.getElementById('app').innerHTML = `
     <!-- 단원 소개 — 그리고 나서 전체 합주 제목·설명 바로 아래로 옮겨짐: 버튼 하나만 보이고 누르면 지휘·단장·총무 + 파트별 명단 -->
     <div class="members" id="members" hidden>
       <details class="mem-more" id="mem-more"><summary><span class="open-t" id="mem-open">함께하는 단원 보기</span><span class="close-t">접기</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="mem-body"><div class="mem-staff" id="mem-staff"></div><div class="roster" id="roster"></div></div></details>
+        <div class="mem-body"><div class="mem-staff" id="mem-staff"></div><div class="roster" id="roster"></div><div class="mem-sup" id="mem-sup"></div></div></details>
     </div>
     <p class="program-note" id="program-note"></p>
   </section>
@@ -477,6 +477,19 @@ document.getElementById('app').innerHTML = `
           }).join(' ') + '</div></div>';
       }).join('');
     }
+    // 무대 서포터 — 명단 맨 아래, 금색 하트 카메라 아이콘 + 영어 이름(기울임) + 역할 + 이름 + 한 줄 소개
+    $('mem-sup').innerHTML = (M.supporters || []).filter(function (x) { return x && x.name; }).map(function (x) {
+      return '<div class="sup">' +
+        '<svg class="sp a" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0C5.6 3.4 6.6 4.4 10 5 6.6 5.6 5.6 6.6 5 10 4.4 6.6 3.4 5.6 0 5 3.4 4.4 4.4 3.4 5 0Z" fill="#c08a3e"/></svg>' + '<svg class="sp b" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0C5.6 3.4 6.6 4.4 10 5 6.6 5.6 5.6 6.6 5 10 4.4 6.6 3.4 5.6 0 5 3.4 4.4 4.4 3.4 5 0Z" fill="#c08a3e"/></svg>' +
+        '<svg class="sup-ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fffdf8" stroke="#c08a3e" stroke-width="1"/>' +
+        '<rect x="9" y="14" width="22" height="15" rx="3" fill="none" stroke="#c08a3e" stroke-width="1.5"/><path d="M15 14l2-3h6l2 3" fill="none" stroke="#c08a3e" stroke-width="1.5" stroke-linejoin="round"/>' +
+        '<path d="M20 26.2c-2.6-1.7-4.2-3.2-4.2-5 0-1.2.9-2.1 2-2.1.9 0 1.6.5 2.2 1.3.6-.8 1.3-1.3 2.2-1.3 1.1 0 2 .9 2 2.1 0 1.8-1.6 3.3-4.2 5z" fill="#c9586b"/>' +
+        '<circle cx="27.5" cy="17" r="1" fill="#c08a3e"/></svg>' +
+        (x.en ? '<i class="en">' + esc(x.en) + '</i>' : '') +
+        '<span class="sup-r">' + esc(x.role || '') + '</span>' +
+        '<b class="serif">' + esc(x.name) + '</b>' +
+        (x.note ? '<span class="sup-n">' + esc(x.note) + '</span>' : '') + '</div>';
+    }).join('');
     $('members').hidden = false;
     // 전체 합주(첫 묶음) 제목·설명 바로 아래로 옮김 — 2026-12-17 "단원 표시는 전체 합주 제목 쪽에"
     var g1 = document.querySelector('#program .group');
