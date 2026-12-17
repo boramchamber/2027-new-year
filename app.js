@@ -129,6 +129,15 @@ document.getElementById('app').innerHTML = `
     <p class="program-note" id="program-note"></p>
   </section>
 
+  <section class="reveal curtain" id="sec-members" hidden>
+    <svg class="valance" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V20 Q390 34 380 20 Q370 34 360 20 Q350 34 340 20 Q330 34 320 20 Q310 34 300 20 Q290 34 280 20 Q270 34 260 20 Q250 34 240 20 Q230 34 220 20 Q210 34 200 20 Q190 34 180 20 Q170 34 160 20 Q150 34 140 20 Q130 34 120 20 Q110 34 100 20 Q90 34 80 20 Q70 34 60 20 Q50 34 40 20 Q30 34 20 20 Q10 34 0 20Z" fill="#3f1522"/><path d="M0 20 Q10 34 20 20 Q30 34 40 20 Q50 34 60 20 Q70 34 80 20 Q90 34 100 20 Q110 34 120 20 Q130 34 140 20 Q150 34 160 20 Q170 34 180 20 Q190 34 200 20 Q210 34 220 20 Q230 34 240 20 Q250 34 260 20 Q270 34 280 20 Q290 34 300 20 Q310 34 320 20 Q330 34 340 20 Q350 34 360 20 Q370 34 380 20 Q390 34 400 20" fill="none" stroke="#d9b56e" stroke-width="1.4"/><path d="M0 6H400" stroke="#d9b56e" stroke-width=".8" opacity=".6"/></svg>
+    <div class="sec-label en">The Orchestra</div>
+    <h2 class="sec-title serif foil" id="sec-members-title">함께하는 단원</h2>
+    ${ORN}
+    <p class="mem-sub serif" id="mem-sub"></p>
+    <div class="roster" id="roster"></div>
+  </section>
+
   <section class="soft reveal" id="sec-map" hidden>
     <div class="sec-label en">Location</div>
     <h2 class="sec-title serif foil">오시는 길</h2>
@@ -419,6 +428,31 @@ document.getElementById('app').innerHTML = `
     $('sec-conductor').hidden = false;
   }
 
+  // 전체 단원 명단 — 파트별 줄. 이름이 빈 파트는 안 보이고, 이름이 하나도 없으면 칸 전체가 안 보임
+  // 미리 보기: ?preview=members 면 파트마다 '단원 이름' 3개를 채워 디자인을 보여 줌
+  (function () {
+    var M = D.members || {};
+    var preview = /[?&]preview=[^&#]*members/.test(location.search);
+    var parts = (M.parts || []).map(function (p, i) {
+      var names = (p.names || []).map(function (n) { return typeof n === 'string' ? { name: n } : (n || {}); })
+        .filter(function (n) { return n.name; });
+      if (preview && !names.length) names = [{ name: '단원 이름', note: i === 0 ? '악장' : '' }, { name: '단원 이름' }, { name: '단원 이름' }];
+      return { part: p.part, en: p.en, names: names };
+    }).filter(function (p) { return p.names.length; });
+    if (!parts.length) return;
+    if (M.title) $('sec-members-title').textContent = M.title;
+    $('mem-sub').textContent = M.sub || D.orchestra || '';
+    $('roster').innerHTML = parts.map(function (p, k) {
+      return '<div class="pt st" style="--i:' + (k + 1) + '"><div class="pt-h"><b class="serif">' + esc(p.part || '') + '</b>' +
+        (p.en ? '<i class="en">' + esc(p.en) + '</i>' : '') + '</div><div class="pt-n">' +
+        p.names.map(function (n, i) {
+          return '<span class="nm">' + esc(n.name) + (n.note ? '<small>' + esc(n.note) + '</small>' : '') +
+            (i < p.names.length - 1 ? '<b class="pd">·</b>' : '') + '</span>';   // 점은 앞 이름에 붙여 줄 맨 앞으로 넘어가지 않게
+        }).join(' ') + '</div></div>';
+    }).join('');
+    $('sec-members').hidden = false;
+  })();
+
   // 오시는 길
   if (D.venue && D.venue.address) {
     var q = encodeURIComponent(D.venue.address);
@@ -504,6 +538,7 @@ document.getElementById('app').innerHTML = `
     stamp.innerHTML = '<b class="serif">공연 종료</b><span class="en">Thank you</span>';
     $('info').appendChild(stamp);
     setText('#sec-program .sec-title', esc(E.programTitle || ''));
+    setText('#sec-members-title', esc(E.membersTitle || ''));
     $('program-note').hidden = true;
     var hint = document.querySelector('.program-hint'); if (hint) hint.textContent = '곡을 누르면 설명이 펼쳐져요';
     setText('footer .sec-label', esc(E.closingLabel || ''));

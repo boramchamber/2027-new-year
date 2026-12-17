@@ -119,6 +119,26 @@ window.INVITE = {
     ]
   },
 
+  // 전체 단원 명단 — 프로그램 다음 와인색 막 위에 파트별로 나옵니다.
+  // - 파트 순서 = 화면 순서. 파트를 더하거나 빼도 됩니다(아래 파트는 미리 만들어 둔 틀).
+  // - names 가 비어 있는 파트는 화면에 안 보이고, 모든 파트가 비면 이 칸 전체가 안 보입니다.
+  // - 이름만: names: ['김보람', '이챔버']   직책을 붙이려면: { name: '김보람', note: '악장' }
+  // - 미리 보기: 링크 끝에 ?preview=members 를 붙이면 '단원 이름'이 채워진 모습이 보입니다.
+  members: {
+    title: '함께하는 단원',
+    sub: '',             // 제목 아래 작은 글씨 — 빈칸이면 오케스트라 이름
+    parts: [
+      { part: '제1바이올린', en: 'Violin I', names: [] },
+      { part: '제2바이올린', en: 'Violin II', names: [] },
+      { part: '비올라', en: 'Viola', names: [] },
+      { part: '첼로', en: 'Cello', names: [] },
+      { part: '콘트라베이스', en: 'Contrabass', names: [] },
+      { part: '플루트', en: 'Flute', names: [] },
+      { part: '클라리넷', en: 'Clarinet', names: [] },
+      { part: '피아노', en: 'Piano', names: [] }
+    ]
+  },
+
   performers: [
     // { role: '지휘', name: '홍길동' },
   ],
@@ -152,6 +172,7 @@ window.INVITE = {
     ],
     infoTitle: '그날의 공연',                 // 티켓 칸 제목 (티켓에 '공연 종료' 도장)
     programTitle: '이런 곡을 들려드렸어요',
+    membersTitle: '함께한 단원',             // 단원 명단 제목
     closingLabel: 'See you again',
     closing: '다음 무대에서<br>또 만나요'      // 맺음 (줄바꿈은 <br>)
   },
