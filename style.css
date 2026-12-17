@@ -313,13 +313,18 @@ section { padding: 52px 24px; }
   color: #efe9de;
 }
 .stage {
-  position: relative; overflow: hidden; padding-top: 92px; padding-bottom: 66px;
-  border-radius: 0 0 50% 50% / 0 0 34px 34px; border-bottom: 1.5px solid rgba(217,181,110,.75);
-  box-shadow: 0 10px 22px rgba(77,28,42,.16);   /* 둥근 앞턱 아래 옅은 그림자 */
+  position: relative; overflow: hidden; padding-top: 70px; padding-bottom: 66px;
+  /* 위아래 모두 둥근 아치 + 금색 테 — 금테 두른 타원형 판처럼 (2026-12-17 커튼 그림은 어색해서 뺌) */
+  border-radius: 50% 50% 50% 50% / 34px 34px 34px 34px;
+  border-top: 1.5px solid rgba(217,181,110,.75); border-bottom: 1.5px solid rgba(217,181,110,.75);
+  box-shadow: 0 -8px 20px rgba(77,28,42,.10), 0 10px 22px rgba(77,28,42,.16);   /* 위아래 옅은 그림자 */
 }
-/* 무대 커튼 — 위 막대 + 물결처럼 늘어진 와인색 벨벳 3폭(금색 테·술) + 양옆으로 떨어지는 커튼 자락 */
-.stage > .drape { position: absolute; left: 0; top: 0; width: 100%; height: 70px; z-index: 2; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
-.stage > *:not(.beams):not(.dust):not(.drape) { position: relative; z-index: 1; }
+/* 아치 꼭대기 금색 쐐기돌 장식 (마름모 + 양옆 덩굴) */
+.stage::before {
+  content: ''; position: absolute; left: 50%; top: 9px; width: 96px; height: 20px; margin-left: -48px; z-index: 1; pointer-events: none;
+  background: var(--band) center / 96px 20px no-repeat;
+}
+.stage > *:not(.beams):not(.dust) { position: relative; z-index: 1; }
 /* 무대 조명 — 위쪽 양옆에서 사진 쪽으로 비추는 빛줄기 (가장자리는 흐리게) */
 .beams { position: absolute; inset: 0; filter: blur(6px); pointer-events: none; }
 .beams i {
