@@ -141,9 +141,13 @@ document.getElementById('app').innerHTML = `
     <h2 class="sec-title serif foil">오시는 길</h2>
     ${ORN}
     <div class="addr" id="addr"></div>
+    <p class="nav-h">내비게이션으로 바로 길 안내</p>
+    <div class="navs">
+      <a class="nav" id="tmap" href="#"><i class="nv-dot" style="--c:#e6302f"></i>티맵</a>
+      <a class="nav" id="naver" href="#"><i class="nv-dot" style="--c:#03c75a"></i>네이버 지도</a>
+      <a class="nav" id="kakao" href="#"><i class="nv-dot" style="--c:#fee500"></i>카카오맵</a>
+    </div>
     <div class="btns">
-      <a class="btn" id="naver" target="_blank" rel="noopener">네이버 지도</a>
-      <a class="btn" id="kakao" target="_blank" rel="noopener">카카오맵</a>
       <button class="btn full" type="button" id="copy-addr">주소 복사</button>
     </div>
   </section>
@@ -501,11 +505,29 @@ document.getElementById('app').innerHTML = `
 
   // 오시는 길
   if (D.venue && D.venue.address) {
-    var q = encodeURIComponent(D.venue.address);
-    $('addr').innerHTML = '<div class="name">' + esc(D.venue.name || '') + '</div><div class="line">' + esc(D.venue.address) + '</div>' +
+    $('addr').innerHTML = '<div class="name">' + esc(D.venue.name || '') + '</div><div class="line">' + esc(D.venue.address).replace(/ (\S+)$/, '&nbsp;$1') + '</div>' +   // 끝 단어('7층')만 홀로 줄바꿈되지 않게
       (D.venue.parking ? '<div class="parking">' + esc(D.venue.parking) + '</div>' : '');
-    $('naver').href = 'https://map.naver.com/p/search/' + q;
-    $('kakao').href = 'https://map.kakao.com/link/search/' + q;
+    // 내비: 휴대폰이면 앱을 먼저 열고, 1.5초 안에 앱으로 넘어가지 않으면(앱 없음) 웹 지도로. 컴퓨터는 바로 웹 지도
+    var nq = encodeURIComponent(D.venue.navi || D.venue.address);
+    var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    function openNav(app, web, none) {
+      return function (e) {
+        e.preventDefault();
+        if (!mobile) { if (web) window.open(web, '_blank', 'noopener'); else toast(none); return; }
+        var left = false;
+        function gone() { if (document.hidden) left = true; }
+        document.addEventListener('visibilitychange', gone);
+        setTimeout(function () {
+          document.removeEventListener('visibilitychange', gone);
+          if (left || document.hidden) return;
+          if (web) location.href = web; else toast(none);
+        }, 1500);
+        location.href = app;
+      };
+    }
+    $('tmap').onclick = openNav('tmap://search?name=' + nq, '', '티맵 앱이 설치된 휴대폰에서 눌러 주세요');
+    $('naver').onclick = openNav('nmap://search?query=' + nq + '&appname=boramchamber.github.io', 'https://map.naver.com/p/search/' + nq);
+    $('kakao').onclick = openNav('kakaomap://search?q=' + nq, 'https://map.kakao.com/link/search/' + nq);
     $('copy-addr').onclick = function () { copy(D.venue.address, '주소를 복사했습니다'); };
     $('sec-map').hidden = false;
   }
