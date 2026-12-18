@@ -141,6 +141,8 @@ document.getElementById('app').innerHTML = `
     <h2 class="sec-title serif foil">오시는 길</h2>
     ${ORN}
     <div class="addr" id="addr"></div>
+    <details class="mem-more park" id="park" hidden><summary><span class="open-t" id="park-open">주차 안내 보기</span><span class="close-t">접기</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <dl class="park-list" id="park-list"></dl></details>
     <p class="nav-h">내비게이션으로 바로 길 안내</p>
     <div class="navs">
       <a class="nav" id="tmap" href="#"><i class="nv-dot" style="--c:#e6302f"></i>티맵</a>
@@ -510,8 +512,17 @@ document.getElementById('app').innerHTML = `
     var addrHtml = (N && A.indexOf(N + ' ') === 0)
       ? esc(N) + '<br><span class="nw">' + esc(A.slice(N.length + 1)) + '</span>'
       : esc(A).replace(/ (\S+)$/, '&nbsp;$1');
+    var P = D.venue.parking;
     $('addr').innerHTML = '<div class="name">' + esc(D.venue.name || '') + '</div><div class="line">' + addrHtml + '</div>' +
-      (D.venue.parking ? '<div class="parking">' + esc(D.venue.parking).replace(/(\([^)]*\))/g, '<span class="nw">$1</span>') + '</div>' : '');
+      (typeof P === 'string' && P ? '<div class="parking">' + esc(P).replace(/(\([^)]*\))/g, '<span class="nw">$1</span>') + '</div>' : '');
+    // 주차 안내(묶음): [주차 안내 보기]를 누르면 왼쪽 금색 항목 이름 + 오른쪽 설명
+    if (P && typeof P === 'object' && (P.items || []).length) {
+      if (P.title) $('park-open').textContent = P.title + ' 보기';
+      $('park-list').innerHTML = P.items.map(function (x) {
+        return '<dt>' + esc(x.k || '') + '</dt><dd>' + esc(x.v || '').replace(/(\([^)]*\))/g, '<span class="nw">$1</span>') + '</dd>';
+      }).join('');
+      $('park').hidden = false;
+    }
     // 내비: 휴대폰이면 앱을 먼저 열고, 1.5초 안에 앱으로 넘어가지 않으면(앱 없음) 웹 지도로. 컴퓨터는 바로 웹 지도
     var nq = encodeURIComponent(D.venue.navi || D.venue.address);
     var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
