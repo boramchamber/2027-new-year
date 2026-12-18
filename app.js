@@ -280,7 +280,7 @@ document.getElementById('app').innerHTML = `
   var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
   var DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
   var rows = [];
-  var when = esc(dateText) + (D.time ? ' ' + esc(timeText(D.time)) : '');
+  var when = esc(dateText) + (D.time ? ' <span class="nw">' + esc(timeText(D.time)) + '</span>' : '');   // '오후 8시'가 갈라지지 않게
   rows.push(['일시', when + (D.doorsOpen ? '<span class="sub">' + esc(timeText(D.doorsOpen)) + ' 입장 시작</span>' : '')]);
   if (D.venue && D.venue.name) {
     rows.push(['장소', esc(D.venue.name) + (D.venue.address ? '<span class="sub">' + esc(D.venue.address) + '</span>' : '')]);
@@ -505,8 +505,13 @@ document.getElementById('app').innerHTML = `
 
   // 오시는 길
   if (D.venue && D.venue.address) {
-    $('addr').innerHTML = '<div class="name">' + esc(D.venue.name || '') + '</div><div class="line">' + esc(D.venue.address).replace(/ (\S+)$/, '&nbsp;$1') + '</div>' +   // 끝 단어('7층')만 홀로 줄바꿈되지 않게
-      (D.venue.parking ? '<div class="parking">' + esc(D.venue.parking) + '</div>' : '');
+    // 주소: 도로명(navi)과 건물·층·호수를 두 줄로, 괄호 속 안내는 한 덩어리로 줄바꿈
+    var A = D.venue.address, N = D.venue.navi || '';
+    var addrHtml = (N && A.indexOf(N + ' ') === 0)
+      ? esc(N) + '<br><span class="nw">' + esc(A.slice(N.length + 1)) + '</span>'
+      : esc(A).replace(/ (\S+)$/, '&nbsp;$1');
+    $('addr').innerHTML = '<div class="name">' + esc(D.venue.name || '') + '</div><div class="line">' + addrHtml + '</div>' +
+      (D.venue.parking ? '<div class="parking">' + esc(D.venue.parking).replace(/(\([^)]*\))/g, '<span class="nw">$1</span>') + '</div>' : '');
     // 내비: 휴대폰이면 앱을 먼저 열고, 1.5초 안에 앱으로 넘어가지 않으면(앱 없음) 웹 지도로. 컴퓨터는 바로 웹 지도
     var nq = encodeURIComponent(D.venue.navi || D.venue.address);
     var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);

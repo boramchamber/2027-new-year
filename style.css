@@ -537,6 +537,7 @@ section { padding: 52px 24px; }
 .addr .name { font-size: 18px; font-weight: 600; color: var(--wine-deep); }
 .addr .line { color: var(--text); margin-top: 4px; }
 .addr .parking { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.nw { white-space: nowrap; }
 /* 내비 바로가기: 세 앱을 한 줄로 */
 .nav-h { margin: 22px 0 10px; text-align: center; font-size: 13px; color: var(--muted); letter-spacing: .02em; }
 .nav-h::before, .nav-h::after { content: ''; display: inline-block; width: 26px; height: 1px; background: var(--gold); opacity: .55; vertical-align: middle; margin: 0 9px; }
