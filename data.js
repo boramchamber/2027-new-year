@@ -157,7 +157,7 @@ window.INVITE = {
       { part: '첼로', en: 'Cello', names: ['신혜림', '김남능', '이건호', '문경희', '안순금', '전선희'] },
       { part: '콘트라베이스', en: 'Contrabass', names: ['박윤경'] },
       { part: '플루트', en: 'Flute', names: ['이순희', '김일명'] },
-      { part: '클라리넷', en: 'Clarinet', names: ['안상면', '진두섭', '김명숙', '윤미선'] },
+      { part: '클라리넷', en: 'Clarinet', names: ['안상면', '진두섭', '윤미선'] },   // 김명숙 님은 다치셔서 이번 공연 불참 (2026-12-23)
       { part: '피아노', en: 'Piano', names: ['천호정'] }
     ],
     supporters: [        // 명단 맨 아래 한 줄(연분홍) — 무대 밖에서 함께하는 분 (2026-12-17)
